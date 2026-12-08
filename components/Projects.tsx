@@ -2,6 +2,7 @@
 
 import { Section, SectionItem } from "./Section";
 import { caseStudyPath } from "@/lib/automation";
+import { routeReasonPath } from "@/lib/route-reason";
 
 const projects = [
   {
@@ -10,6 +11,13 @@ const projects = [
     description:
       "A multi-agent sales pipeline on n8n: an orchestrator, three sub-agents, deterministic guardrails and a human who sends every message. Running in the EU and cloned to Mexico.",
     url: caseStudyPath,
+  },
+  {
+    name: "Route & Reason",
+    tag: "On-prem AI · Logistics · Lab report",
+    description:
+      "An email-to-quote harness inside a carrier's own network: open-weight models on its GPUs read free-text freight requests, ask when data is missing, and hand clean facts to its pricing API.",
+    url: routeReasonPath,
   },
   {
     name: "OG Bombs Europe",

@@ -134,9 +134,49 @@ body {
   stroke: #f59e0b;
 }
 
+/* Route & Reason harness diagram */
+@keyframes rrFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.rr-flow {
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  animation: rrFlow 1.4s linear infinite;
+}
+
+.rr-flow-strong {
+  stroke-dasharray: 7 7;
+  animation: rrFlow 0.5s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.7));
+}
+
+@keyframes rrBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.rr-blink {
+  animation: rrBlink 2.2s ease-in-out infinite;
+}
+
+.rr-node:hover > rect:nth-of-type(1),
+.rr-node:focus-visible > rect:nth-of-type(1) {
+  filter: brightness(1.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canvas-edge-flow,
   .canvas-node-pulse,
+  .rr-flow,
+  .rr-flow-strong,
+  .rr-blink,
   .electric-text {
     animation: none;
   }
