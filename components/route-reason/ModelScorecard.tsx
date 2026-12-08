@@ -43,7 +43,8 @@ export function ModelScorecard() {
         <p className="text-sm font-medium text-[var(--foreground)]">Fig. 2 · Seconds per mail against the verdict</p>
         <p className="text-xs text-[var(--muted)]">p50 per mail · hardware changed between campaigns</p>
       </div>
-      <div className="overflow-x-auto">
+      <p className="px-4 pt-3 text-xs text-[var(--muted)] lg:hidden">Swipe sideways to see every model.</p>
+      <div className="overflow-x-auto overscroll-x-contain">
         <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full min-w-[720px]" role="img" aria-label="Dot plot of models by seconds per mail and verdict">
           {/* Grid */}
           {[0, 20, 40, 60, 80, 100, 120].map((s) => (
