@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { MintModal } from "@/components/nft/MintModal";
 import { caseStudyPath } from "@/lib/automation";
+import { routeReasonPath } from "@/lib/route-reason";
 
 const line1 = "Product";
 const typewriterWords = [
@@ -129,6 +130,13 @@ export function Hero() {
             className="rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--background)] transition-transform hover:scale-105"
           >
             See my n8n system
+          </Link>
+          <Link
+            href={routeReasonPath}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--accent-muted)]"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500 rr-blink" aria-hidden />
+            See my on-prem AI harness
           </Link>
           <button
             onClick={() => setIsMintModalOpen(true)}

@@ -139,6 +139,7 @@ export function HarnessFlow() {
   const [selected, setSelected] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const autoPlayed = useRef(false);
+  const scroller = useRef<HTMLDivElement>(null);
 
   const scenario = scenarios.find((s) => s.id === scenarioId)!;
   const total = scenario.steps.length;
@@ -186,6 +187,15 @@ export function HarnessFlow() {
   }, [inView, play]);
 
   useEffect(() => stop, [stop]);
+
+  // On narrow screens the diagram scrolls sideways: keep the running step in view.
+  useEffect(() => {
+    const box = scroller.current;
+    const node = step >= 0 ? nodeById[scenarios.find((s) => s.id === scenarioId)!.steps[step].node] : null;
+    if (!box || !node || box.scrollWidth <= box.clientWidth) return;
+    const centre = (node.x / VIEW_W) * box.scrollWidth;
+    box.scrollTo({ left: centre - box.clientWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [step, scenarioId, reduceMotion]);
 
   const current = step >= 0 ? scenario.steps[step] : null;
   const visitedNodes = new Set(step >= 0 ? scenario.steps.slice(0, step + 1).map((s) => s.node) : []);
@@ -246,8 +256,10 @@ export function HarnessFlow() {
         </div>
       </div>
 
-      <p className="px-4 pt-3 text-xs text-[var(--muted)] lg:hidden">Scroll sideways to see the whole system.</p>
-      <div className="overflow-x-auto">
+      <p className="px-4 pt-3 text-xs text-[var(--muted)] lg:hidden">
+        The view follows the request. Swipe sideways to explore the whole system.
+      </p>
+      <div ref={scroller} className="overflow-x-auto overscroll-x-contain">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="block h-auto w-full min-w-[940px]"
